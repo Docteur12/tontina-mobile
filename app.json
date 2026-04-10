@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "tontina-mobile",
+    "name": "Tontina Market",
     "slug": "tontina-mobile",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -10,21 +10,48 @@
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#0D1A0D"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": false,
+      "bundleIdentifier": "com.tontinamarket.app"
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#2D6A2D"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.tontinamarket.app"
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/icon.png",
+          "color": "#2D6A2D",
+          "sounds": [],
+          "androidMode": "default",
+          "androidCollapsedTitle": "CotisShop"
+        }
+      ],
+      [
+        "@stripe/stripe-react-native",
+        {
+          "merchantIdentifier": "merchant.com.tontinamarket.app",
+          "enableGooglePay": true
+        }
+      ]
+    ],
+    "scheme": "tontina",
+    "extra": {
+      "stripePublishableKey": "pk_test_REMPLACER_PAR_VOTRE_CLE",
+      "apiBaseUrl": "http://172.22.32.156:3000"
     }
   }
 }
