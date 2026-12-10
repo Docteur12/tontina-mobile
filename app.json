@@ -6,52 +6,83 @@
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
-    "newArchEnabled": true,
-    "splash": {
-      "image": "./assets/splash-icon.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#0D1A0D"
-    },
+    "scheme": "tontina",
     "ios": {
+      "bundleIdentifier": "com.tontinamarket.app",
       "supportsTablet": false,
-      "bundleIdentifier": "com.tontinamarket.app"
+      "associatedDomains": [
+        "applinks:tontinamarket.com",
+        "applinks:www.tontinamarket.com"
+      ],
+      "config": {
+        "usesNonExemptEncryption": false
+      },
+      "infoPlist": {
+        "CFBundleDevelopmentRegion": "fr",
+        "NSCameraUsageDescription": "Tontina Market utilise l'appareil photo pour photographier vos produits et vos pièces justificatives.",
+        "NSPhotoLibraryUsageDescription": "Tontina Market accède à vos photos pour que vous puissiez en joindre à vos produits ou à votre dossier.",
+        "NSLocationWhenInUseUsageDescription": "Tontina Market utilise votre position pour vous proposer la ville de livraison la plus proche."
+      }
     },
     "android": {
+      "package": "com.tontinamarket.app",
       "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#2D6A2D"
+        "backgroundColor": "#FFFFFF",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
-      "package": "com.tontinamarket.app"
-    },
-    "web": {
-      "favicon": "./assets/favicon.png"
+      "allowBackup": false,
+      "permissions": [
+        "CAMERA",
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION"
+      ],
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            {
+              "scheme": "https",
+              "host": "tontinamarket.com"
+            },
+            {
+              "scheme": "https",
+              "host": "www.tontinamarket.com"
+            }
+          ],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
+        }
+      ],
+      "blockedPermissions": [
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ]
     },
     "plugins": [
-      "expo-router",
       [
-        "expo-notifications",
+        "expo-splash-screen",
         {
-          "icon": "./assets/icon.png",
-          "color": "#2D6A2D",
-          "sounds": [],
-          "androidMode": "default",
-          "androidCollapsedTitle": "CotisShop"
+          "backgroundColor": "#0D1A0D",
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 220
         }
       ],
       [
-        "@stripe/stripe-react-native",
+        "expo-notifications",
         {
-          "merchantIdentifier": "merchant.com.tontinamarket.app",
-          "enableGooglePay": true
+          "icon": "./assets/notification-icon.png",
+          "color": "#2D6A2D",
+          "defaultChannel": "default"
         }
-      ]
+      ],
+      "expo-web-browser"
     ],
-    "scheme": "tontina",
     "extra": {
-      "stripePublishableKey": "pk_test_REMPLACER_PAR_VOTRE_CLE",
-      "apiBaseUrl": "http://172.22.32.156:3000"
+      "siteUrl": "https://tontinamarket.com"
     }
   }
 }
